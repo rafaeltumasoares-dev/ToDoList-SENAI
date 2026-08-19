@@ -35,31 +35,37 @@ public class ToDoList {
         scan.nextLine();
         switch (escolha) {
             case 1 -> {
+                 if (quant >= tarefa.length) {
+                System.out.println("A lista esta cheia!");
+                } else {
                 System.out.println("Adicione a tarefa: ");
                 String tarefa2 = scan.nextLine();
                 tarefa[quant] = tarefa2;
                 quant++;
                 System.out.println("Tarefa Adicionada");
-                
+                 }
                 }
             case 2 -> {
             for (int i = 0; i<quant; i++){
                 if(sla[i] == true){
-                System.out.println( i+1 + "[X]" + tarefa[i]);
+                System.out.println( i+1 + " [X] " + tarefa[i]);
                 }
                 else {
-                    System.out.println( i+1 + "[]" + tarefa[i]);
+                    System.out.println( i+1 + " [] " + tarefa[i]);
                 }
         }
                 }
             case 3 -> {
                 System.out.println("Qual tarefa concluir?");
                 conc = scan.nextInt();
+                if (conc >= 1 && conc < quant){
                 conc--;
                 sla[conc] = true;
                 System.out.println("Tarefa " + tarefa[conc] + " concluida");
-                
-                
+                } else {
+                System.out.println("Tarefa Invalida");
+                }
+
                 }
             case 4 -> {
                 System.out.println("Qual excluir?");
@@ -79,5 +85,4 @@ public class ToDoList {
         
     }
     }
-    
 }
