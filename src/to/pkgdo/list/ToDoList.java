@@ -1,20 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package to.pkgdo.list;
-
 import java.util.Scanner;
-
-/**
- *
- * @author Aluno
- */
 public class ToDoList {
-
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);        
         int coisa = 0;
@@ -43,7 +29,7 @@ public class ToDoList {
                 tarefa[quant] = tarefa2;
                 quant++;
                 System.out.println("Tarefa Adicionada");
-                 }
+                 } break;
                 }
             case 2 -> {
             for (int i = 0; i<quant; i++){
@@ -53,7 +39,7 @@ public class ToDoList {
                 else {
                     System.out.println( i+1 + " [] " + tarefa[i]);
                 }
-        }
+        } break;
                 }
             case 3 -> {
                 System.out.println("Qual tarefa concluir?");
@@ -64,8 +50,7 @@ public class ToDoList {
                 System.out.println("Tarefa " + tarefa[conc] + " concluida");
                 } else {
                 System.out.println("Tarefa Invalida");
-                }
-
+                } break;
                 }
             case 4 -> {
                 System.out.println("Qual excluir?");
@@ -77,12 +62,15 @@ public class ToDoList {
                 quant--;
                 tarefa[quant] = null;
                 System.out.println("Tarefa excluida");
+                break;
                 }
             case 5 -> {
-                coisa++;
+                coisa++; break;
                 }
-        }
-        
-    }
+            default -> {
+                System.out.println("Nao tem essa opçao");
+            }
+        } //Switch
+    } //While
     }
 }

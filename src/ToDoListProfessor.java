@@ -58,7 +58,7 @@ public class ToDoListProfessor {
                 }
                 if (existeTarefa == false){
                     System.out.println("Nenhuma tarefa cadastrada");
-                }
+                } break;
         }
             case 3 -> {
                 System.out.println("Digite o numero da tarefa que deseja concluir");
@@ -70,7 +70,29 @@ public class ToDoListProfessor {
                     System.out.println("Tarefa concluida");
                 }else {
                     System.out.println("Tarefas invalida");
+                } break;
+            }
+            case 4 -> {
+                System.out.println("Qual tarefa deseja excluir?");
+                int nuemroExcluir = scan.nextInt();
+                int indiceExcluir = nuemroExcluir - 1;
+                
+                if(indiceExcluir >= 0 && indiceExcluir < tarefas.length && tarefas[indiceExcluir] != null){
+                    tarefas[indiceExcluir] = null;
+                    concluidas[indiceExcluir] = false;
+                    System.out.println("Tarefa excluida");
+                } else {
+                    System.out.println("Tarefa invalida");
                 }
+                break;
+            }
+            case 5 -> {
+                System.out.println("Encerrando...");
+                coisa++;
+                break;
+            }
+            default -> {
+                System.out.println("Nao tem essa opçao");
             }
         
     }//switch
