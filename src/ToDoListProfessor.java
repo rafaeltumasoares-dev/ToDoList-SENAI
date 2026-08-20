@@ -77,7 +77,7 @@ public class ToDoListProfessor {
                 int nuemroExcluir = scan.nextInt();
                 int indiceExcluir = nuemroExcluir - 1;
                 
-                if(indiceExcluir >= 0 && indiceExcluir < tarefas.length && tarefas[indiceExcluir] != null){
+                if(indiceExcluir >= 0 && indiceExcluir < tarefas.length &&  tarefas[indiceExcluir] != null){
                     tarefas[indiceExcluir] = null;
                     concluidas[indiceExcluir] = false;
                     System.out.println("Tarefa excluida");
@@ -92,7 +92,7 @@ public class ToDoListProfessor {
                 break;
             }
             default -> {
-                System.out.println("Nao tem essa opçao");
+                System.out.println("Nao tem essa opçao"); break;
             }
         
     }//switch
