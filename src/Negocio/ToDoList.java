@@ -1,4 +1,4 @@
-package to.pkgdo.list;
+package Negocio;
 import java.util.Scanner;
 public class ToDoList {
     public static void main(String[] args) {
