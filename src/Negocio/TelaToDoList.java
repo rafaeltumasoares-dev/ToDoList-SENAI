@@ -4,6 +4,9 @@
  */
 package Negocio;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -40,6 +43,10 @@ public class TelaToDoList extends javax.swing.JFrame {
         model.setRowCount(0);
         
         setTitle("Lista Tarefa V2");
+        
+        carregarTarefas();
+        preencherTabela();
+        atualizarEstatisticas();
     }
 
     /**
@@ -122,20 +129,20 @@ public class TelaToDoList extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jTextFieldTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jTextFieldConcluidas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextFieldNaoConcluidas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(jTextFieldNaoConcluidas))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(64, 64, 64)
+                        .addComponent(jTextFieldTotal))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addGap(31, 31, 31)
+                        .addComponent(jTextFieldConcluidas)))
+                .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -226,10 +233,12 @@ public class TelaToDoList extends javax.swing.JFrame {
         
         tarefas.add(jTextFieldDescricaoTarefa.getText() + ";" + NAO_CONCLUIDA + ";" + dataAtual.format(formato));
         
+        salvarTarefa();
+        
         preencherTabela();
         
         jTextFieldDescricaoTarefa.setText("");
-
+        
         // TODO add your handling code here:
     }//GEN-LAST:event_jButtonAdicionarActionPerformed
 
@@ -248,6 +257,8 @@ public class TelaToDoList extends javax.swing.JFrame {
         String[] dados = tarefas.get(indiceTarefaSelecionada).split(";");
         
         tarefas.set(indiceTarefaSelecionada, dados[0] + ";" + CONCLUIDA + ";" + dados[2]);
+        
+        atualizarEstatisticas();
         
         filtrarTabela();
         
@@ -272,7 +283,8 @@ public class TelaToDoList extends javax.swing.JFrame {
             tarefas.remove(indiceTarefaSelecioana);
             preencherTabela();
         }
-
+        salvarTarefa();
+        atualizarEstatisticas();
         filtrarTabela();
         preencherTabela();
     }
@@ -296,23 +308,19 @@ public class TelaToDoList extends javax.swing.JFrame {
             dados = tarefa.split(";");
 
             switch (opcao) {
-                case 0:
-                    tarefasFiltradas.add(tarefa);
-                     break;
-                case 1:
+                case 0 -> tarefasFiltradas.add(tarefa);
+                case 1 -> {
                     if (dados[1].equals(CONCLUIDA)) {
                         tarefasFiltradas.add(tarefa);
                     }
-
-                    break;
-                case 2:
+                }
+                case 2 -> {
                     if (dados[1].equals(NAO_CONCLUIDA)){
                         tarefasFiltradas.add(tarefa);
                        
                     }
-                    break;
-                default:
-                    throw new AssertionError();
+                }
+                default -> throw new AssertionError();
             }
         }
     
@@ -340,8 +348,8 @@ public class TelaToDoList extends javax.swing.JFrame {
     
     private void atualizarEstatisticas(){
         jTextFieldTotal.setText(Integer.toString(tarefas.size()));
-        jTextFieldNaoConcluidas.setText(String.valueOf(retornarTotalNaoConcluidas()));
         jTextFieldConcluidas.setText(String.valueOf(retornarTotalConcluidas()));
+        jTextFieldNaoConcluidas.setText(String.valueOf(retornarTotalNaoConcluidas()));
     }
     
     private int retornarTotalConcluidas(){
@@ -360,12 +368,41 @@ public class TelaToDoList extends javax.swing.JFrame {
         for(String tarefa : tarefas){
             String[] dados = tarefa.split(";");
             
-            if (dados[1].equals(CONCLUIDA)){
+            if (dados[1].equals(NAO_CONCLUIDA)){
                 quantidadeNaoConcluida++;
             }
         }
         return quantidadeNaoConcluida;
     }
+    
+    private void salvarTarefa(){
+        try {
+            FileWriter arquivo = new FileWriter("tarefas.txt");
+            for (String tarefa : tarefas){
+                arquivo.write(tarefa + "\n");
+            }
+            arquivo.close();
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(null, "Erro ao salvaras tarefas");
+        }
+    }
+    
+    private void carregarTarefas(){
+        try{
+            BufferedReader arquivo = new BufferedReader(new FileReader("tarefas.txt"));
+        
+        String tarefa;
+        
+        while((tarefa = arquivo.readLine()) != null){
+            tarefas.add(tarefa);
+        }
+        
+        arquivo.close();
+    }
+    catch(Exception e){
+    
+    }
+}
 
 
     private void preencherTabela(){
