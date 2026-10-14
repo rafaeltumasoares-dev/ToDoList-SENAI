@@ -18,9 +18,9 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author Aluno
  */
-public class TelaToDoList extends javax.swing.JFrame {
+public class TelaToDoListV2 extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaToDoList.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaToDoListV2.class.getName());
     
     DefaultTableModel model;
     
@@ -33,7 +33,7 @@ public class TelaToDoList extends javax.swing.JFrame {
     /**
      * Creates new form TelaToDoList
      */
-    public TelaToDoList() {
+    public TelaToDoListV2() {
         initComponents();
         
         setLocationRelativeTo(null);
@@ -89,11 +89,11 @@ public class TelaToDoList extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Tarefas", "Status", "Data"
+                "Tarefas", "Status", "Data", "Data de Conclusão"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                true, false, false
+                false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -231,7 +231,7 @@ public class TelaToDoList extends javax.swing.JFrame {
         LocalDateTime dataAtual = LocalDateTime.now();
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
         
-        tarefas.add(jTextFieldDescricaoTarefa.getText() + ";" + NAO_CONCLUIDA + ";" + dataAtual.format(formato));
+        tarefas.add(jTextFieldDescricaoTarefa.getText() + ";" + NAO_CONCLUIDA + ";" + dataAtual.format(formato) + ";" + NAO_CONCLUIDA);
         
         salvarTarefa();
         
@@ -256,13 +256,27 @@ public class TelaToDoList extends javax.swing.JFrame {
         
         String[] dados = tarefas.get(indiceTarefaSelecionada).split(";");
         
-        tarefas.set(indiceTarefaSelecionada, dados[0] + ";" + CONCLUIDA + ";" + dados[2]);
+        LocalDateTime dataConclusao = LocalDateTime.now();
+        DateTimeFormatter formatoConclusao = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        
+        if (dados[3].equals(NAO_CONCLUIDA)){
+
+        } else{
+            JOptionPane.showMessageDialog(null, "Tarefa já concluida");
+            return;
+        }
+        
+        tarefas.set(indiceTarefaSelecionada, dados[0] + ";" + CONCLUIDA + ";" + dados[2] + ";" + dataConclusao.format(formatoConclusao));
+        
+        
         
         atualizarEstatisticas();
         
         filtrarTabela();
         
         preencherTabela();
+        
+        salvarTarefa();
         
     }//GEN-LAST:event_jButtonConcluirTarefaActionPerformed
 
@@ -383,7 +397,7 @@ public class TelaToDoList extends javax.swing.JFrame {
             }
             arquivo.close();
         }catch(Exception e){
-            JOptionPane.showMessageDialog(null, "Erro ao salvaras tarefas");
+            JOptionPane.showMessageDialog(null, "Erro ao salvar as tarefas");
         }
     }
     
@@ -421,7 +435,8 @@ public class TelaToDoList extends javax.swing.JFrame {
             model.addRow(new Object[]{
                 dados[0], 
                 dados[1], 
-                dados[2]
+                dados[2],
+                dados[3]
             });
             
         }
@@ -450,7 +465,7 @@ public class TelaToDoList extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new TelaToDoList().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new TelaToDoListV2().setVisible(true));
     }
 
 
